@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAFS and BTE Weekly Operations Report</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--navy:#1e2c55;
+--red:#7d0d08;
+--gold:#ceab76;
+--light:#f4f2ee;
+--white:#fbfbfb;
+--charcoal:#1f1d20;
+--border:#e2ddd6;
+--muted:#777;
+--steel:#4d7186;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--light);
+color:var(--charcoal);
+line-height:1.7;
+}
+
+.header{
+background:var(--navy);
+padding:60px;
+position:relative;
+overflow:hidden;
+}
+
+.header::before{
+content:'';
+position:absolute;
+right:-120px;
+top:-80px;
+width:320px;
+height:320px;
+border-radius:50%;
+background:rgba(255,255,255,0.05);
+}
+
+.header::after{
+content:'';
+position:absolute;
+left:180px;
+bottom:-90px;
+width:200px;
+height:200px;
+border-radius:50%;
+background:rgba(125,13,8,0.12);
+}
+
+.header-label{
+font-family:'DM Mono',monospace;
+font-size:11px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:18px;
+}
+
+.header h1{
+font-family:'Playfair Display',serif;
+font-size:64px;
+font-weight:700;
+line-height:1.1;
+color:white;
+margin-bottom:12px;
+max-width:900px;
+}
+
+.header-sub{
+font-size:18px;
+color:rgba(255,255,255,0.7);
+margin-bottom:40px;
+}
+
+.meta{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.meta-item{
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
+.meta-label{
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+font-family:'DM Mono',monospace;
+color:rgba(255,255,255,0.45);
+}
+
+.meta-value{
+font-size:15px;
+color:white;
+font-weight:600;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:50px 30px 90px;
+}
+
+.section{
+margin-bottom:65px;
+}
+
+.section-header{
+display:flex;
+align-items:center;
+gap:16px;
+margin-bottom:28px;
+padding-bottom:18px;
+border-bottom:1px solid var(--border);
+}
+
+.section-icon{
+width:44px;
+height:44px;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+background:var(--steel);
+color:white;
+}
+
+.section h2{
+font-family:'Playfair Display',serif;
+font-size:34px;
+font-weight:600;
+}
+
+.badge{
+margin-left:auto;
+padding:6px 14px;
+border-radius:30px;
+font-size:11px;
+letter-spacing:1px;
+font-family:'DM Mono',monospace;
+text-transform:uppercase;
+background:#e8e4de;
+color:#777;
+}
+
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+}
+
+.card{
+background:var(--white);
+border:1px solid var(--border);
+border-radius:18px;
+padding:28px;
+position:relative;
+transition:all .25s ease;
+}
+
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 14px 30px rgba(0,0,0,0.06);
+}
+
+.card::before{
+content:'';
+position:absolute;
+left:0;
+top:0;
+width:4px;
+height:100%;
+border-radius:18px 0 0 18px;
+background:var(--navy);
+}
+
+.card-label{
+font-family:'DM Mono',monospace;
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#888;
+margin-bottom:14px;
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:14px;
+color:var(--charcoal);
+}
+
+.card ul{
+list-style:none;
+}
+
+.card ul li{
+padding-left:18px;
+position:relative;
+margin-bottom:10px;
+font-size:14px;
+color:#555;
+}
+
+.card ul li::before{
+content:'•';
+position:absolute;
+left:0;
+color:var(--gold);
+font-size:20px;
+line-height:1;
+}
+
+.upcoming-header{
+background:var(--red);
+padding:26px 32px;
+border-radius:22px;
+margin-bottom:30px;
+color:white;
+display:flex;
+align-items:center;
+justify-content:space-between;
+box-shadow:0 14px 35px rgba(125,13,8,0.25);
+}
+
+.upcoming-header h2{
+font-family:'Playfair Display',serif;
+font-size:42px;
+}
+
+.upcoming-header span{
+font-family:'DM Mono',monospace;
+font-size:12px;
+letter-spacing:2px;
+text-transform:uppercase;
+opacity:.85;
+}
+
+.task{
+background:var(--white);
+border:1px solid var(--border);
+border-radius:18px;
+padding:28px;
+margin-bottom:18px;
+transition:all .25s ease;
+}
+
+.task:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 24px rgba(0,0,0,0.06);
+}
+
+.task-top{
+display:flex;
+justify-content:space-between;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:12px;
+align-items:center;
+}
+
+.task h3{
+font-size:22px;
+font-weight:700;
+}
+
+.deadline{
+padding:7px 14px;
+border-radius:40px;
+background:rgba(206,171,118,0.2);
+color:#7a5a1d;
+font-size:11px;
+font-family:'DM Mono',monospace;
+font-weight:600;
+letter-spacing:1px;
+}
+
+.priority{
+display:inline-block;
+margin-top:16px;
+padding:7px 14px;
+border-radius:40px;
+background:rgba(125,13,8,0.12);
+color:var(--red);
+font-size:11px;
+font-family:'DM Mono',monospace;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.task p{
+font-size:15px;
+color:#555;
+line-height:1.8;
+}
+
+.footer{
+background:var(--navy);
+padding:30px 50px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.footer span{
+font-family:'DM Mono',monospace;
+font-size:12px;
+color:rgba(255,255,255,0.5);
+}
+
+@media(max-width:900px){
+
+.header{
+padding:40px 26px;
+}
+
+.header h1{
+font-size:42px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.upcoming-header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.upcoming-header h2{
+font-size:32px;
+}
+
+.container{
+padding:35px 18px 70px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="header-label">Weekly Operations Report</div>
+
+<h1>WAFS & BTE Operations</h1>
+
+<div class="header-sub">
+Managed by Juan Almeida, Weekly Operational Report and Strategic Planning Overview
+</div>
+
+<div class="meta">
+
+<div class="meta-item">
+<div class="meta-label">Prepared By</div>
+<div class="meta-value">Juan Almeida</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-label">Report Date</div>
+<div class="meta-value">May 18 to May 22, 2026</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-label">Companies</div>
+<div class="meta-value">WAFS and BTE</div>
+</div>
+
+<div class="meta-item">
+<div class="meta-label">Status</div>
+<div class="meta-value">Operations Active</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="section">
+
+<div class="section-header">
+<div class="section-icon">✉️</div>
+<h2>Email Campaigns</h2>
+<div class="badge">Completed</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-label">Shared Campaign Infrastructure</div>
+<h3>WAFS and BTE Email Campaign Operations</h3>
+<ul>
+<li>755 emails sent across BTE and WAFS campaigns, generating 239 hot leads who clicked campaign links.</li>
+<li>Identified 12% bounce rate issue affecting campaign delivery.</li>
+<li>Diagnosed temporary GHL sending block after 157 emails.</li>
+<li>Verified domain warmup status running in Stage 1 at 15.7%.</li>
+<li>Recommended Email Verification Service before future campaigns.</li>
+<li>Launched warm leads campaign targeting 104 previously engaged contacts.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-label">Warm Leads Campaign</div>
+<h3>Shared QuickBooks Promotional Campaign</h3>
+<ul>
+<li>Created and scheduled warm leads campaigns for both WAFS and BTE.</li>
+<li>Booking links validated successfully before launch.</li>
+<li>Ivan Gaeta identified as engaged lead from previous campaign.</li>
+<li>Email delivery and segmentation flow reviewed successfully.</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-header">
+<div class="section-icon" style="background:#7d0d08;">📞</div>
+<h2>Sales and Follow Ups</h2>
+<div class="badge">Updated</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-label">Call Scripts</div>
+<h3>Warm Leads Script Updates</h3>
+<ul>
+<li>Updated WAFS call scripts based on Jessica’s feedback.</li>
+<li>Expanded explanation of services and booking clarification process.</li>
+<li>Voicemail and hesitation sections rewritten.</li>
+<li>BTE structure maintained as approved version.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-label">Lead Calls</div>
+<h3>Hot Leads Follow Up</h3>
+<ul>
+<li>Completed 10 manual calls for hot leads.</li>
+<li>Identified duplicate records within original lead list.</li>
+<li>Produced PDF report summarizing all outcomes.</li>
+<li>Documented callbacks, voicemails and lead statuses.</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-header">
+<div class="section-icon" style="background:#1e2c55;">⚙️</div>
+<h2>Dubsado and Automation Systems</h2>
+<div class="badge">Operational</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-label">HoneyBook Migration</div>
+<h3>WAFS and BTE Migration Structure</h3>
+<ul>
+<li>Continued migration of WAFS and BTE SOWs into Dubsado.</li>
+<li>Created matching contracts, proposals, packages and workflows for both companies.</li>
+<li>Built payment plans including installments and recurring structures across both systems.</li>
+<li>Standardized operational flow structure between WAFS and BTE.</li>
+<li>Additionally corrected and updated 6 WAFS proposal package descriptions and operational standards.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-label">BTE Workflow Build</div>
+<h3>Operational Infrastructure</h3>
+<ul>
+<li>Built all primary BTE workflows from scratch.</li>
+<li>Integrated smart fields into all contracts.</li>
+<li>Corrected Charisse Smith setup inside BTE environment.</li>
+<li>Configured operational flow structure for future scalability.</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-header">
+<div class="section-icon" style="background:#4d7186;">📈</div>
+<h2>Marketing, SEO and Google Business</h2>
+<div class="badge">Reviewed</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-label">PPC and SEO</div>
+<h3>Google Ads and SEO Analysis</h3>
+<ul>
+<li>Reviewed BTE PMax campaigns and identified branding gaps.</li>
+<li>Detected weak geo targeting and generic conversion structures.</li>
+<li>Reviewed Point Source Marketing SEO reports and operational issues.</li>
+<li>Prepared strategic marketing feedback for Jessica.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-label">Google Business</div>
+<h3>Profile Optimization</h3>
+<ul>
+<li>Completed full review of WAFS and BTE Google Business profiles.</li>
+<li>Removed incorrect Taxi Service category.</li>
+<li>Updated categories, services, links and branding visuals.</li>
+<li>Prepared profiles for verification process.</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="upcoming-header">
+<h2>Upcoming This Week</h2>
+<span>High Priority Execution Timeline</span>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>June Content Production</h3>
+<div class="deadline">📅 Deadline, May 29, 2026</div>
+</div>
+<p>
+Produce complete June content campaigns for social media including videos, copywriting and creative assets for WAFS and BTE.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+
+<div class="task">
+<div class="task-top">
+<h3>Send Promotional Email to Hot Leads</h3>
+<div class="deadline">📅 Deadline, May 29, 2026</div>
+</div>
+<p>
+Send a promotional email to the hot leads from the last email campaign, specifically those who clicked to open the email.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Finalize Google Business Profile Verification</h3>
+<div class="deadline">📅 Deadline, June 1, 2026</div>
+</div>
+<p>
+Monitor the Google Business Profile approval for WAFS that was submitted. If it is not approved, file an appeal and dispute directly with Google.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>June to October Content Calendar</h3>
+<div class="deadline">📅 Deadline, June 1, 2026</div>
+</div>
+<p>
+Build strategic content calendar aligned with SEO campaigns, keywords, educational campaigns, blogs and industry specific marketing.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>BTE Service Bureau Research Project</h3>
+<div class="deadline">📅 Deadline, June 1, 2026</div>
+</div>
+<p>
+Research implementation costs, operational requirements, setup timelines and revenue opportunities for BTE Service Bureau partnerships.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>WAFS and BTE Trifold Flyers</h3>
+<div class="deadline">📅 Deadline, June 1, 2026</div>
+</div>
+<p>
+Review current campaign materials and develop new trifold flyers for both companies.
+</p>
+<div class="priority">⚠️ Must Be Delivered Before June</div>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Sales Goals and Revenue Projections</h3>
+<div class="deadline">📅 Deadline, June 5, 2026</div>
+</div>
+<p>
+Develop measurable sales goals and financial projections for the remainder of 2026 and Tax Season 2027 preparation.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Jessica Educational Video Review</h3>
+<div class="deadline">📅 Deadline, June 5, 2026</div>
+</div>
+<p>
+Review Jessica’s educational presentation and create YouTube and social media clips.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Event Calendar Development</h3>
+<div class="deadline">📅 Deadline, June 5, 2026</div>
+</div>
+<p>
+Build event calendar with tentative dates, topics, partnerships and lead generation opportunities.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>SOP and Onboarding Documents</h3>
+<div class="deadline">📅 Deadline, June 8, 2026</div>
+</div>
+<p>
+Develop step by step SOP and onboarding documentation for all systems and operational processes.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Educational Event Approval</h3>
+<div class="deadline">📅 Deadline, June 8, 2026</div>
+</div>
+<p>
+Review webinar and educational event estimates with Jessica and approve or revise strategic direction.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>July Promotional Campaigns</h3>
+<div class="deadline">📅 Deadline, June 12, 2026</div>
+</div>
+<p>
+Create July campaigns for social media, email marketing, educational campaigns, tax reminders and lead generation initiatives.
+</p>
+</div>
+
+<div class="task">
+<div class="task-top">
+<h3>Networking and Partnership Development</h3>
+<div class="deadline">📅 Deadline, June 12, 2026</div>
+</div>
+<p>
+Research networking opportunities and strategic partnerships for future lead generation and positioning.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+<span>WAFS and BTE Operations Report, May 2026</span>
+<span>Prepared by Juan Almeida</span>
+</div>
+
+</body>
+</html>
